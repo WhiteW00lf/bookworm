@@ -40,4 +40,8 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function books() {
+        return $this->HasMany('App\Models\Book');
+    }
 }
