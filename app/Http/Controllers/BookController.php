@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Book;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreBookRequest;
 
 class BookController extends Controller
 {
@@ -26,9 +27,19 @@ class BookController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreBookRequest $request)
     {
-        //
+        $validatedData = $request->validated();
+
+        // Create a new book instance and fill it with validated data
+        $book = new Book($validatedData);
+
+        // Save the book to the database
+        $book->save();
+
+        // Return a response, e.g., redirect or JSON response
+        return response()->json(['message' => 'Book created successfully', 'book' => $book], 201);
+
     }
 
     /**
